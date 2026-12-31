@@ -54,7 +54,7 @@ footer{color:var(--suave);font-size:14px;padding:0 0 56px}
 <h1>Seu WhatsApp respondido, sempre com fonte.</h1>
 <p>A IA responde os clientes da sua empresa só com o que você ensinou. O que ela não sabe, passa para você.</p>
 <a class="baixar" href="Instalar-Fontivo.exe" download>Baixar para Windows</a>
-<small>Versão 0.8.0, para Windows 10 e 11 de 64 bits. 39 MB. O beta é gratuito.</small>
+<small>Versão 0.9.0, para Windows 10 e 11 de 64 bits. 38 MB. O beta é gratuito.</small>
 </div>
 <div>
 <div class="conversa" role="img" aria-label="Exemplo de conversa: o cliente pergunta se abre no sábado e a IA responde que sim, das 9h às 13h, usando a informação Horário de funcionamento. Quando o cliente pede reembolso, a conversa passa para uma pessoa.">
@@ -81,10 +81,11 @@ footer{color:var(--suave);font-size:14px;padding:0 0 56px}
 <img class="tela" src="tela-tipo.webp" width="1280" height="800" loading="lazy" alt="Tela Ajustes, Empresa, com a escolha do tipo de empresa e o que muda no atendimento"></div>
 <div class="dupla inv"><img class="tela" src="tela-conversas.webp" width="1280" height="800" loading="lazy" alt="Tela Conversas do Fontivo: lista de clientes à esquerda e uma conversa em que a IA respondeu sozinha, com a fonte abaixo da resposta">
 <div><h2>Você vê tudo o que ela disse</h2><p>Cada resposta mostra de qual informação saiu. Reclamações, cancelamentos, saúde, assuntos jurídicos e dados pessoais ficam sempre para uma pessoa.</p></div></div>
-<div class="dupla"><div><h2>Não soube? Ensine na hora</h2><p>Quando a IA não sabe, a conversa passa para o responsável que você escolheu, com um aviso no computador dizendo qual foi a pergunta. Ela também fica em uma lista. Você escreve a informação uma vez, e a IA já pode usá-la na próxima conversa.</p></div>
+<div class="dupla"><div><h2>Não soube? Ensine na hora</h2><p>Quando a IA não sabe, a conversa passa para o responsável que você escolheu, com um aviso no computador e no celular dizendo qual foi a pergunta. Ela também fica em uma lista. Você escreve a informação uma vez, e a IA já pode usá-la na próxima conversa.</p></div>
 <img class="tela" src="tela-perguntas.webp" width="1280" height="800" loading="lazy" alt="Tela O que a IA sabe, com a lista de perguntas sem resposta e o botão Ensinar"></div>
-<div class="dupla inv"><img class="tela" src="tela-escuro.webp" width="1280" height="800" loading="lazy" alt="Tela Conversas do Fontivo no tema escuro">
-<div><h2>Claro ou escuro</h2><p>Escolha o tema e o tamanho do texto que cansam menos a sua vista. A troca é na hora, em Ajustes, Aparência.</p></div></div>
+<div class="dupla inv"><img class="tela" src="tela-celular.webp" width="1400" height="1150" loading="lazy" alt="Fontivo no celular: o início com o resumo do dia e uma conversa em que a IA não soube responder, com o botão Ensinar a IA">
+<div><h2>Também no celular</h2><p>Atenda, aprove respostas e ensine a IA pelo iPhone, Android ou tablet. O aviso com o que a IA não soube chega no seu bolso. Instala pelo navegador, e as conversas vão cifradas do computador para o celular. O computador precisa ficar ligado com o Fontivo aberto.</p></div></div>
+<div class="dupla"><div><h2>Claro ou escuro</h2><p>Escolha o tema e o tamanho do texto que cansam menos a sua vista. A troca é na hora, em Ajustes, Aparência.</p></div><img class="tela" src="tela-escuro.webp" width="1280" height="800" loading="lazy" alt="Tela Conversas do Fontivo no tema escuro"></div>
 <div class="dupla"><div><h2>Cada pessoa com a sua senha</h2><p>Seus dados ficam criptografados no computador. Os atendentes conversam com clientes e ensinam a IA, sem ver plano, chaves ou backup. A tela se bloqueia sozinha, e o atendimento continua.</p></div>
 <img class="tela" src="tela-conta.webp" width="1280" height="800" loading="lazy" alt="Tela Conta e equipe, com os dados da conta, a proteção e a lista de pessoas da equipe"></div>
 </div></section>
@@ -118,13 +119,14 @@ footer{color:var(--suave);font-size:14px;padding:0 0 56px}
 <li>O navegador ou o Windows pode dizer que o arquivo é desconhecido ou suspeito, porque o beta é novo e ainda não tem assinatura digital. Confira o código nesta seção. Se for igual, clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>. Se for diferente, apague o arquivo.</li>
 <li>Clique em <b>Instalar</b> e depois em <b>Concluir</b>. Não precisa de senha de administrador.</li>
 </ol></div>
-<div><h3>Confira o arquivo</h3><p class="sub">No PowerShell, este comando mostra o código do arquivo baixado:</p><code>Get-FileHash "$HOME\Downloads\Instalar-Fontivo.exe"</code><p class="sub" style="margin-top:16px">Ele deve ser igual a este código SHA-256:</p><code>76d90ac1a4afb79febe8e20b6875b4db56a3c91f37408fa949ee54c02350ff92</code></div>
+<div><h3>Confira o arquivo</h3><p class="sub">No PowerShell, este comando mostra o código do arquivo baixado:</p><code>Get-FileHash "$HOME\Downloads\Instalar-Fontivo.exe"</code><p class="sub" style="margin-top:16px">Ele deve ser igual a este código SHA-256:</p><code>3cf6618bbdc264ad15e9df0d1386c519218a3af5e8190d0abd3fb70aecc38838</code></div>
 </div></section>
 
 <section><div class="w">
 <h2>Perguntas frequentes</h2>
 <details><summary>Ela pode inventar uma resposta?</summary><p>Tirando cumprimentos e avisos, o Fontivo só envia respostas ligadas a uma informação que você cadastrou e, quando não encontra uma, passa a conversa para você. Mesmo assim, uma IA pode errar. Por isso a fonte aparece junto e você pode desligar as respostas automáticas a qualquer momento.</p></details>
 <details><summary>Meu número pode ser bloqueado?</summary><p>O Fontivo usa a plataforma oficial do WhatsApp e não controla o WhatsApp Web, prática que as regras do WhatsApp não permitem. As políticas da Meta continuam valendo para o seu número.</p></details>
+<details><summary>O aplicativo do celular está na App Store ou na Play Store?</summary><p>Não. Ele se instala pelo navegador: no iPhone (iOS 16.4 ou mais novo), pelo Safari; no Android, pelo Chrome. É preciso ter o Fontivo no computador e uma conta gratuita do Cloudflare. O passo a passo fica em Ajustes, Celular.</p></details>
 <details><summary>Onde ficam as conversas?</summary><p>No seu computador, em um banco criptografado que só abre com a sua senha ou com o código de recuperação. Para funcionar, as mensagens passam pelo WhatsApp, pela sua conta no Cloudflare e, com a IA real, pelo serviço de IA que você escolher. As chaves ficam no cofre do Windows.</p></details>
 <details><summary>E se eu esquecer a senha?</summary><p>Ao criar a conta, você recebe um código de recuperação. Ele é o único jeito de entrar sem a senha, então guarde-o fora do computador. Sem a senha e sem o código, nem nós conseguimos abrir seus dados.</p></details>
 <details><summary>Meu antivírus citou o nome de um vírus. E agora?</summary><p>Não abra o arquivo nem desligue o antivírus. Confira o código SHA-256 desta página: se for diferente, apague o arquivo. Se for igual, envie-o ao fabricante do antivírus para análise. Pode ser um engano, mas quem confirma é ele.</p></details>
