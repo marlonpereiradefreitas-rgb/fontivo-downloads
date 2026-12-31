@@ -36,12 +36,13 @@ h1{font-size:clamp(37px,5.3vw,60px)}.heroi p{color:#b6c1de;font-size:19px;margin
 .tela{width:100%;height:auto;display:block;border:1px solid var(--linha);border-radius:14px}
 .dupla{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:center;margin-top:64px}.dupla.inv{grid-template-columns:1.5fr 1fr}
 .branco{background:#fff;border-block:1px solid var(--linha)}
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:36px 0 22px}.planos>div{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:24px}.planos b{display:block;font-size:32px;letter-spacing:-.025em;margin:14px 0 0}.planos p{color:var(--suave)}.planos p+p{margin-top:10px;color:var(--tinta)}
 table{width:100%;border-collapse:collapse;margin-top:26px}th,td{text-align:left;padding:15px 12px 15px 0;border-bottom:1px solid var(--linha);vertical-align:top}th{width:30%;font-weight:650}td{color:var(--suave)}
 .instala{display:grid;grid-template-columns:1fr 1fr;gap:56px}.instala ol{padding-left:22px}.instala li{margin:11px 0}
 code{display:block;font-size:13px;word-break:break-all;background:#eef1f8;border-radius:9px;padding:12px 14px;margin-top:10px;color:var(--tinta)}
 details{border-bottom:1px solid var(--linha);padding:17px 0}summary{cursor:pointer;font-weight:650;font-size:18px}details p{color:var(--suave);margin-top:9px;max-width:68ch}
 footer{color:var(--suave);font-size:14px;padding:0 0 56px}
-@media(max-width:840px){.heroi,.dupla,.dupla.inv,.instala,.passos{grid-template-columns:1fr;gap:32px}.heroi{padding-top:44px}.dupla.inv>img{order:2}section{padding:56px 0}.topo{padding-bottom:56px}th,td{display:block;width:auto;padding:12px 0 0;border:0}td{padding:3px 0 14px;border-bottom:1px solid var(--linha)}}
+@media(max-width:840px){.heroi,.dupla,.dupla.inv,.instala,.passos,.planos{grid-template-columns:1fr;gap:32px}.heroi{padding-top:44px}.dupla.inv>img{order:2}section{padding:56px 0}.topo{padding-bottom:56px}th,td{display:block;width:auto;padding:12px 0 0;border:0}td{padding:3px 0 14px;border-bottom:1px solid var(--linha)}}
 @media(max-width:480px){.baixar{display:block;text-align:center}}
 </style>
 </head>
@@ -53,7 +54,7 @@ footer{color:var(--suave);font-size:14px;padding:0 0 56px}
 <h1>Seu WhatsApp respondido, sempre com fonte.</h1>
 <p>A IA responde os clientes da sua empresa só com o que você ensinou. O que ela não sabe, passa para você.</p>
 <a class="baixar" href="Instalar-Fontivo.exe" download>Baixar para Windows</a>
-<small>Versão 0.3.0, para Windows 10 e 11 de 64 bits. 33 MB. O beta é gratuito.</small>
+<small>Versão 0.4.0, para Windows 10 e 11 de 64 bits. 33 MB. O beta é gratuito.</small>
 </div>
 <div>
 <div class="conversa" role="img" aria-label="Exemplo de conversa: o cliente pergunta se abre no sábado e a IA responde que sim, das 9h às 13h, usando a informação Horário de funcionamento. Quando o cliente pede reembolso, a conversa passa para uma pessoa.">
@@ -94,21 +95,33 @@ footer{color:var(--suave);font-size:14px;padding:0 0 56px}
 </table>
 </div></section>
 
-<section id="instalar"><div class="w instala">
+<section id="planos"><div class="w">
+<h2>Planos previstos</h2>
+<p class="sub">Durante o beta, nada é cobrado. O pagamento no aplicativo é uma simulação e não pede dados de cartão. Os preços podem mudar até o lançamento.</p>
+<div class="planos">
+<div><h3>Essencial</h3><p>Para quem atende sozinho</p><b>R$ 97</b><p>por mês, ou R$ 970 por ano</p><p>500 respostas automáticas por mês</p></div>
+<div><h3>Profissional</h3><p>Para lojas com movimento todo dia</p><b>R$ 197</b><p>por mês, ou R$ 1.970 por ano</p><p>2.000 respostas automáticas por mês</p></div>
+<div><h3>Empresa</h3><p>Para quem recebe muitas mensagens</p><b>R$ 397</b><p>por mês, ou R$ 3.970 por ano</p><p>10.000 respostas automáticas por mês</p></div>
+</div>
+<p class="sub">O teste grátis dura 14 dias. No plano anual, você paga 10 meses e usa 12. A IA e as mensagens da Meta são pagas à parte.</p>
+</div></section>
+
+<section id="instalar" class="branco"><div class="w instala">
 <div><h2>Como instalar</h2><ol>
 <li>Baixe e abra o <b>Instalar-Fontivo.exe</b>.</li>
 <li>O Windows pode mostrar um alerta, porque o beta ainda não tem assinatura digital. Confira o código nesta seção. Se for igual, clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>.</li>
 <li>Clique em <b>Instalar</b> e depois em <b>Concluir</b>. Não precisa de senha de administrador.</li>
 </ol></div>
-<div><h3>Confira o arquivo</h3><p class="sub">No PowerShell, este comando mostra o código do arquivo baixado:</p><code>Get-FileHash "$HOME\Downloads\Instalar-Fontivo.exe"</code><p class="sub" style="margin-top:16px">Ele deve ser igual a este código SHA-256:</p><code>0d5c56a321608cc4a1ead10a8484c00400f5427662b89ca522d3c063feb77b5a</code></div>
+<div><h3>Confira o arquivo</h3><p class="sub">No PowerShell, este comando mostra o código do arquivo baixado:</p><code>Get-FileHash "$HOME\Downloads\Instalar-Fontivo.exe"</code><p class="sub" style="margin-top:16px">Ele deve ser igual a este código SHA-256:</p><code>d84bf2ad42e3a4bb059f144a93449c5c930d99cefc24c88e6f978809878469f7</code></div>
 </div></section>
 
-<section class="branco"><div class="w">
+<section><div class="w">
 <h2>Perguntas frequentes</h2>
 <details><summary>Ela pode inventar uma resposta?</summary><p>Tirando cumprimentos e avisos, o Fontivo só envia respostas ligadas a uma informação que você cadastrou e, quando não encontra uma, passa a conversa para você. Mesmo assim, uma IA pode errar. Por isso a fonte aparece junto e você pode desligar as respostas automáticas a qualquer momento.</p></details>
 <details><summary>Meu número pode ser bloqueado?</summary><p>O Fontivo usa a plataforma oficial do WhatsApp e não controla o WhatsApp Web, prática que as regras do WhatsApp não permitem. As políticas da Meta continuam valendo para o seu número.</p></details>
 <details><summary>Onde ficam as conversas?</summary><p>No seu computador, em um banco de dados sem criptografia. Para funcionar, as mensagens passam pelo WhatsApp, pela sua conta no Cloudflare e, com a IA real, pelo serviço de IA que você escolher. As chaves ficam no cofre do Windows.</p></details>
-<details><summary>Já uso a versão 0.2.0. Perco meus dados?</summary><p>Não. Abra o novo instalador e clique em Atualizar: conversas, informações e configurações são mantidas.</p></details>
+<details><summary>O que acontece quando o teste grátis termina?</summary><p>A IA para de responder sozinha, mas continua preparando a resposta para você aprovar. Nada é apagado. Durante o beta, você pode escolher um plano no aplicativo com um pagamento simulado, sem custo.</p></details>
+<details><summary>Já uso uma versão anterior. Perco meus dados?</summary><p>Não. Abra o novo instalador e clique em Atualizar: conversas, informações e configurações são mantidas.</p></details>
 <details><summary>Como desinstalo?</summary><p>Em Configurações do Windows, Aplicativos, Fontivo. Você escolhe se quer manter ou apagar as conversas e configurações.</p></details>
 <p style="margin-top:38px"><a class="baixar" href="Instalar-Fontivo.exe" download>Baixar para Windows</a></p>
 </div></section>
