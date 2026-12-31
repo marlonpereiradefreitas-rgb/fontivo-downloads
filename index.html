@@ -1,34 +1,117 @@
 <!doctype html>
 <html lang="pt-BR">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Baixar o Fontivo</title>
-<meta name="description" content="Respostas com fonte para o seu atendimento no WhatsApp. Aplicativo para Windows, em versão beta.">
-<link rel="icon" href="logo.png">
+<title>Fontivo: a IA que responde o seu WhatsApp com fonte</title>
+<meta name="description" content="Aplicativo para Windows que responde os clientes do WhatsApp da sua empresa só com o que você ensinou. O que ele não sabe fica para você. Versão beta gratuita.">
+<meta property="og:title" content="Fontivo: a IA que responde o seu WhatsApp com fonte">
+<meta property="og:description" content="Ela só fala o que a sua empresa ensinou. O que não sabe, passa para você.">
+<meta property="og:image" content="https://marlonpereiradefreitas-rgb.github.io/fontivo-downloads/divulgacao.png">
+<meta name="theme-color" content="#0b1224">
+<link rel="icon" href="logo.png"><link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Figtree;src:url(figtree.woff2);font-weight:300 900;font-display:swap}
-*{box-sizing:border-box}body{margin:0;background:#0b1120;color:#f3f6ff;font:17px/1.55 Figtree,system-ui,sans-serif}
-main{max-width:1080px;margin:auto;padding:36px 24px 72px}
-header{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:700;letter-spacing:-.02em}header img{width:40px;height:40px}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.06;letter-spacing:-.03em;margin:64px 0 18px;max-width:15ch;text-wrap:balance}
-p{color:#b4bfda;max-width:60ch}h2{font-size:23px;margin:56px 0 12px}
-a.baixar{display:inline-block;background:#3f6bf5;color:#fff;text-decoration:none;font-weight:650;font-size:18px;padding:15px 26px;border-radius:11px;margin:14px 0 6px}
-a.baixar:hover{background:#5179ff}a:focus-visible{outline:3px solid #a78bfa;outline-offset:3px}
-small{display:block;color:#93a0c0;font-size:14px}img.tela{width:100%;border:1px solid #263556;border-radius:14px;margin-top:44px;display:block}
-ol{padding-left:22px;max-width:62ch}li{margin:9px 0}code{font-size:13px;word-break:break-all;color:#b4bfda}
+:root{--tinta:#141c33;--suave:#566280;--azul:#2f59dc;--linha:#dfe4ef;--fundo:#f4f6fb;--violeta:#5b3fd0}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--fundo);color:var(--tinta);font:17px/1.55 Figtree,system-ui,sans-serif}
+.w{max-width:1120px;margin:auto;padding:0 24px}a{color:var(--azul)}a:focus-visible,summary:focus-visible{outline:3px solid #a48bff;outline-offset:3px;border-radius:6px}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.12;text-wrap:balance}h2{font-size:clamp(27px,3.6vw,38px);margin-bottom:14px}h3{font-size:19px;margin-bottom:6px;letter-spacing:-.01em}
+section{padding:76px 0}.sub{color:var(--suave);max-width:60ch}
+.topo{background:#0b1224;color:#e9edf9;padding:24px 0 84px}
+.topo header{display:flex;align-items:center;gap:11px;font-size:22px;font-weight:700;letter-spacing:-.02em}.topo header img{width:38px;height:38px}
+.topo header span{font-size:13px;font-weight:600;letter-spacing:0;color:#a3b0d0;border:1px solid #2a3860;border-radius:20px;padding:2px 10px}
+.heroi{display:grid;grid-template-columns:1.08fr 1fr;gap:56px;align-items:center;padding-top:64px}
+h1{font-size:clamp(37px,5.3vw,60px)}.heroi p{color:#b6c1de;font-size:19px;margin:20px 0 28px;max-width:44ch}
+.baixar{display:inline-block;background:#3f6af0;color:#fff;text-decoration:none;font-weight:650;font-size:18px;padding:15px 28px;border-radius:11px}.baixar:hover{background:#5580ff}
+.topo small{display:block;color:#a3b0d0;font-size:14px;margin-top:13px}
+.conversa{background:#131d37;border:1px solid #2a3860;border-radius:18px;padding:20px;font-size:16px}
+.barra{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #2a3860}
+.chave{width:36px;height:20px;border-radius:20px;background:#4bd19a;position:relative}.chave:after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+.m{max-width:86%;width:fit-content;padding:10px 14px;border-radius:14px;margin-top:10px}.c{background:#22305a;border-bottom-left-radius:4px}.i{background:#3f6af0;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.fonte{margin:7px 0 0 auto;width:fit-content;font-size:14px;color:#c9bcff}.fonte b{font-weight:650}
+.voce{margin-top:16px;border:1px solid #a48bff;border-radius:12px;padding:11px 14px;font-size:14.5px;color:#d9dff2}.voce b{color:#c9bcff}
+.nota{font-size:13px;color:#a3b0d0;margin-top:12px}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:36px;padding:0;list-style:none;counter-reset:p}
+.passos li{counter-increment:p;border-top:2px solid var(--azul);padding-top:18px}.passos li:before{content:counter(p);font-weight:700;color:var(--azul);font-size:15px}.passos p,.dupla p{color:var(--suave)}
+.tela{width:100%;height:auto;display:block;border:1px solid var(--linha);border-radius:14px}
+.dupla{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:center;margin-top:64px}.dupla.inv{grid-template-columns:1.5fr 1fr}
+.branco{background:#fff;border-block:1px solid var(--linha)}
+table{width:100%;border-collapse:collapse;margin-top:26px}th,td{text-align:left;padding:15px 12px 15px 0;border-bottom:1px solid var(--linha);vertical-align:top}th{width:30%;font-weight:650}td{color:var(--suave)}
+.instala{display:grid;grid-template-columns:1fr 1fr;gap:56px}.instala ol{padding-left:22px}.instala li{margin:11px 0}
+code{display:block;font-size:13px;word-break:break-all;background:#eef1f8;border-radius:9px;padding:12px 14px;margin-top:10px;color:var(--tinta)}
+details{border-bottom:1px solid var(--linha);padding:17px 0}summary{cursor:pointer;font-weight:650;font-size:18px}details p{color:var(--suave);margin-top:9px;max-width:68ch}
+footer{color:var(--suave);font-size:14px;padding:0 0 56px}
+@media(max-width:840px){.heroi,.dupla,.dupla.inv,.instala,.passos{grid-template-columns:1fr;gap:32px}.heroi{padding-top:44px}.dupla.inv>img{order:2}section{padding:56px 0}.topo{padding-bottom:56px}th,td{display:block;width:auto;padding:12px 0 0;border:0}td{padding:3px 0 14px;border-bottom:1px solid var(--linha)}}
+@media(max-width:480px){.baixar{display:block;text-align:center}}
 </style>
-<main>
-<header><img src="logo.png" alt="">Fontivo</header>
-<h1>Respostas com fonte para o seu WhatsApp.</h1>
-<p>A IA sugere a resposta com base nas informações da sua empresa e mostra de onde ela veio. Você revisa e aprova antes de enviar.</p>
+</head>
+<body>
+<div class="topo"><div class="w">
+<header><img src="logo.png" alt="" width="38" height="38">Fontivo <span>Beta</span></header>
+<main class="heroi">
+<div>
+<h1>Seu WhatsApp respondido, sempre com fonte.</h1>
+<p>A IA responde os clientes da sua empresa só com o que você ensinou. O que ela não sabe, passa para você.</p>
 <a class="baixar" href="Instalar-Fontivo.exe" download>Baixar para Windows</a>
-<small>Versão beta 0.2.0, para Windows 10 e 11 de 64 bits. 33 MB. Não exige senha de administrador.</small>
-<img class="tela" src="tela.png" alt="Tela de atendimento do Fontivo, com a conversa no centro e a sugestão da IA com a fonte à direita">
-<h2>Como instalar</h2>
-<ol>
-<li>Abra o arquivo <b>Instalar-Fontivo.exe</b>.</li>
-<li>O Windows pode mostrar um alerta, porque o beta ainda não tem assinatura digital. Confira o código abaixo; se for igual, clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>.</li>
-<li>Clique em <b>Instalar</b> e depois em <b>Concluir</b>.</li>
-</ol>
-<small>Código SHA-256 do arquivo:</small><code>7fb0e0b441d5fb1343e7c6e2bd201de8192633b4e6f94c2009effd141ead540c</code>
+<small>Versão 0.3.0, para Windows 10 e 11 de 64 bits. 33 MB. O beta é gratuito.</small>
+</div>
+<div>
+<div class="conversa" role="img" aria-label="Exemplo de conversa: o cliente pergunta se abre no sábado e a IA responde que sim, das 9h às 13h, usando a informação Horário de funcionamento. Quando o cliente pede reembolso, a conversa passa para uma pessoa.">
+<div class="barra"><span class="chave"></span>Respostas automáticas ligadas</div>
+<div class="m c">oi, vcs abrem sabado?</div>
+<div class="m i">Oi! Aos sábados, abrimos das 9h às 13h.</div>
+<div class="fonte">Fonte: <b>Horário de funcionamento</b></div>
+<div class="m c">quero meu dinheiro de volta</div>
+<div class="voce"><b>Precisa de você.</b> Reembolso é assunto para uma pessoa. A IA avisou o cliente e chamou a equipe.</div>
+</div>
+<div class="nota">Exemplo ilustrativo, com uma loja fictícia.</div>
+</div>
 </main>
+</div></div>
+
+<section><div class="w">
+<h2>Como funciona</h2>
+<ol class="passos">
+<li><h3>Ensine</h3><p>Escreva horários, preços, entrega e trocas como diria a um cliente, ou importe seus arquivos.</p></li>
+<li><h3>Conecte</h3><p>Um passo a passo liga o número da empresa à plataforma oficial do WhatsApp e confere cada etapa.</p></li>
+<li><h3>Ligue a chave</h3><p>A IA passa a responder na própria conversa. Nenhuma janela abre, e você assume quando quiser.</p></li>
+</ol>
+<div class="dupla inv"><img class="tela" src="tela-conversas.webp" width="1280" height="800" loading="lazy" alt="Tela Conversas do Fontivo: lista de clientes à esquerda e uma conversa em que a IA respondeu sozinha, com a fonte abaixo da resposta">
+<div><h2>Você vê tudo o que ela disse</h2><p>Cada resposta mostra de qual informação saiu. Reclamações, cancelamentos, saúde, assuntos jurídicos e dados pessoais ficam sempre para uma pessoa.</p></div></div>
+<div class="dupla"><div><h2>Não soube? Ensine na hora</h2><p>As perguntas sem resposta ficam em uma lista. Você escreve a informação uma vez, e a IA já pode usá-la na próxima conversa.</p></div>
+<img class="tela" src="tela-perguntas.webp" width="1280" height="800" loading="lazy" alt="Tela O que a IA sabe, com a lista de perguntas sem resposta e o botão Ensinar"></div>
+</div></section>
+
+<section class="branco"><div class="w">
+<h2>O que você precisa saber antes</h2>
+<p class="sub">Dá para conhecer o Fontivo sem conta, sem chave e sem custo, no modo demonstração. Para atender clientes de verdade:</p>
+<table>
+<tr><th>Computador</th><td>Windows 10 ou 11 de 64 bits, ligado e com internet. Com ele desligado, a IA não responde.</td></tr>
+<tr><th>Número</th><td>De preferência, um número só para o atendimento. Ao entrar na plataforma oficial, ele normalmente deixa de funcionar no aplicativo do celular.</td></tr>
+<tr><th>Contas</th><td>Uma conta de desenvolvedor na Meta e uma conta gratuita no Cloudflare, criadas por você.</td></tr>
+<tr><th>Custos de terceiros</th><td>A IA é paga por uso, direto ao serviço que você escolher. A Meta pode cobrar por mensagens, conforme a tabela dela.</td></tr>
+<tr><th>Versão beta</th><td>Ainda está em testes e pode errar. Acompanhe as primeiras conversas de perto.</td></tr>
+</table>
+</div></section>
+
+<section id="instalar"><div class="w instala">
+<div><h2>Como instalar</h2><ol>
+<li>Baixe e abra o <b>Instalar-Fontivo.exe</b>.</li>
+<li>O Windows pode mostrar um alerta, porque o beta ainda não tem assinatura digital. Confira o código nesta seção. Se for igual, clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>.</li>
+<li>Clique em <b>Instalar</b> e depois em <b>Concluir</b>. Não precisa de senha de administrador.</li>
+</ol></div>
+<div><h3>Confira o arquivo</h3><p class="sub">No PowerShell, este comando mostra o código do arquivo baixado:</p><code>Get-FileHash "$HOME\Downloads\Instalar-Fontivo.exe"</code><p class="sub" style="margin-top:16px">Ele deve ser igual a este código SHA-256:</p><code>0d5c56a321608cc4a1ead10a8484c00400f5427662b89ca522d3c063feb77b5a</code></div>
+</div></section>
+
+<section class="branco"><div class="w">
+<h2>Perguntas frequentes</h2>
+<details><summary>Ela pode inventar uma resposta?</summary><p>Tirando cumprimentos e avisos, o Fontivo só envia respostas ligadas a uma informação que você cadastrou e, quando não encontra uma, passa a conversa para você. Mesmo assim, uma IA pode errar. Por isso a fonte aparece junto e você pode desligar as respostas automáticas a qualquer momento.</p></details>
+<details><summary>Meu número pode ser bloqueado?</summary><p>O Fontivo usa a plataforma oficial do WhatsApp e não controla o WhatsApp Web, prática que as regras do WhatsApp não permitem. As políticas da Meta continuam valendo para o seu número.</p></details>
+<details><summary>Onde ficam as conversas?</summary><p>No seu computador, em um banco de dados sem criptografia. Para funcionar, as mensagens passam pelo WhatsApp, pela sua conta no Cloudflare e, com a IA real, pelo serviço de IA que você escolher. As chaves ficam no cofre do Windows.</p></details>
+<details><summary>Já uso a versão 0.2.0. Perco meus dados?</summary><p>Não. Abra o novo instalador e clique em Atualizar: conversas, informações e configurações são mantidas.</p></details>
+<details><summary>Como desinstalo?</summary><p>Em Configurações do Windows, Aplicativos, Fontivo. Você escolhe se quer manter ou apagar as conversas e configurações.</p></details>
+<p style="margin-top:38px"><a class="baixar" href="Instalar-Fontivo.exe" download>Baixar para Windows</a></p>
+</div></section>
+<footer><div class="w" style="padding-top:36px">Fontivo não tem vínculo com a Meta nem com o WhatsApp. WhatsApp é marca de seu respectivo dono.</div></footer>
+</body>
 </html>

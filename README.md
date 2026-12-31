@@ -1,15 +1,15 @@
 # Fontivo
 
-Respostas com fonte para o seu atendimento no WhatsApp. Aplicativo para Windows 10 e 11 de 64 bits, em versão beta.
+A IA responde os clientes do WhatsApp da sua empresa só com o que você ensinou, sempre com a fonte. O que ela não sabe, passa para você. Aplicativo para Windows 10 e 11 de 64 bits, em versão beta.
 
-**[Baixar o instalador](https://github.com/marlonpereiradefreitas-rgb/fontivo-downloads/raw/main/Instalar-Fontivo.exe)** (versão 0.2.0, 33 MB)
+**[Baixar o instalador](https://github.com/marlonpereiradefreitas-rgb/fontivo-downloads/raw/main/Instalar-Fontivo.exe)** (versão 0.3.0, 33 MB). Detalhes, requisitos e perguntas frequentes na [página do Fontivo](https://marlonpereiradefreitas-rgb.github.io/fontivo-downloads/).
 
-![Tela de atendimento do Fontivo](tela.png)
+![Tela Conversas do Fontivo, com uma loja fictícia](tela.png)
 
 ## Como instalar
 
 1. Abra o `Instalar-Fontivo.exe`.
 2. O Windows pode mostrar um alerta, porque o beta ainda não tem assinatura digital. Confira o código abaixo; se for igual, clique em **Mais informações** e em **Executar assim mesmo**.
-3. Clique em **Instalar** e depois em **Concluir**.
+3. Clique em **Instalar** (ou **Atualizar**) e depois em **Concluir**.
 
-SHA-256: `7fb0e0b441d5fb1343e7c6e2bd201de8192633b4e6f94c2009effd141ead540c`
+SHA-256: `0d5c56a321608cc4a1ead10a8484c00400f5427662b89ca522d3c063feb77b5a`
