@@ -54,7 +54,7 @@ footer{color:var(--suave);font-size:14px;padding:0 0 56px}
 <h1>Seu WhatsApp respondido, sempre com fonte.</h1>
 <p>A IA responde os clientes da sua empresa só com o que você ensinou. O que ela não sabe, passa para você.</p>
 <a class="baixar" href="Instalar-Fontivo.exe" download>Baixar para Windows</a>
-<small>Versão 0.4.2, para Windows 10 e 11 de 64 bits. 33 MB. O beta é gratuito.</small>
+<small>Versão 0.4.3, para Windows 10 e 11 de 64 bits. 33 MB. O beta é gratuito.</small>
 </div>
 <div>
 <div class="conversa" role="img" aria-label="Exemplo de conversa: o cliente pergunta se abre no sábado e a IA responde que sim, das 9h às 13h, usando a informação Horário de funcionamento. Quando o cliente pede reembolso, a conversa passa para uma pessoa.">
@@ -109,10 +109,10 @@ footer{color:var(--suave);font-size:14px;padding:0 0 56px}
 <section id="instalar" class="branco"><div class="w instala">
 <div><h2>Como instalar</h2><ol>
 <li>Baixe e abra o <b>Instalar-Fontivo.exe</b>.</li>
-<li>O Windows pode mostrar um alerta, porque o beta ainda não tem assinatura digital. Confira o código nesta seção. Se for igual, clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>.</li>
+<li>O navegador ou o Windows pode dizer que o arquivo é desconhecido ou suspeito, porque o beta é novo e ainda não tem assinatura digital. Confira o código nesta seção. Se for igual, clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>. Se for diferente, apague o arquivo.</li>
 <li>Clique em <b>Instalar</b> e depois em <b>Concluir</b>. Não precisa de senha de administrador.</li>
 </ol></div>
-<div><h3>Confira o arquivo</h3><p class="sub">No PowerShell, este comando mostra o código do arquivo baixado:</p><code>Get-FileHash "$HOME\Downloads\Instalar-Fontivo.exe"</code><p class="sub" style="margin-top:16px">Ele deve ser igual a este código SHA-256:</p><code>d1425188c408816fc4336938936c841a1e95728746725f6f4f4b10b6ebde01d7</code></div>
+<div><h3>Confira o arquivo</h3><p class="sub">No PowerShell, este comando mostra o código do arquivo baixado:</p><code>Get-FileHash "$HOME\Downloads\Instalar-Fontivo.exe"</code><p class="sub" style="margin-top:16px">Ele deve ser igual a este código SHA-256:</p><code>5b701dd00f6d842d2bf5b91930b317b7abc9e3cb8d6ec2cdc56d43a98c397008</code></div>
 </div></section>
 
 <section><div class="w">
@@ -120,6 +120,7 @@ footer{color:var(--suave);font-size:14px;padding:0 0 56px}
 <details><summary>Ela pode inventar uma resposta?</summary><p>Tirando cumprimentos e avisos, o Fontivo só envia respostas ligadas a uma informação que você cadastrou e, quando não encontra uma, passa a conversa para você. Mesmo assim, uma IA pode errar. Por isso a fonte aparece junto e você pode desligar as respostas automáticas a qualquer momento.</p></details>
 <details><summary>Meu número pode ser bloqueado?</summary><p>O Fontivo usa a plataforma oficial do WhatsApp e não controla o WhatsApp Web, prática que as regras do WhatsApp não permitem. As políticas da Meta continuam valendo para o seu número.</p></details>
 <details><summary>Onde ficam as conversas?</summary><p>No seu computador, em um banco de dados sem criptografia. Para funcionar, as mensagens passam pelo WhatsApp, pela sua conta no Cloudflare e, com a IA real, pelo serviço de IA que você escolher. As chaves ficam no cofre do Windows.</p></details>
+<details><summary>Meu antivírus citou o nome de um vírus. E agora?</summary><p>Não abra o arquivo nem desligue o antivírus. Confira o código SHA-256 desta página: se for diferente, apague o arquivo. Se for igual, envie-o ao fabricante do antivírus para análise. Pode ser um engano, mas quem confirma é ele.</p></details>
 <details><summary>O que acontece quando o teste grátis termina?</summary><p>A IA para. As mensagens continuam chegando, você pode responder escrevendo, e nada é apagado. Durante o beta, você pode escolher um plano no aplicativo com um pagamento simulado, sem custo.</p></details>
 <details><summary>E quando as respostas do mês acabam?</summary><p>O Fontivo avisa em 80% e a IA para em 100%. Ela volta quando você muda de plano ou, no plano pago, na próxima contagem mensal. Até lá, você pode responder escrevendo.</p></details>
 <details><summary>Já uso uma versão anterior. Perco meus dados?</summary><p>Não. Abra o novo instalador e clique em Atualizar: conversas, informações e configurações são mantidas.</p></details>
