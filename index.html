@@ -23,6 +23,10 @@ section{padding:76px 0}.sub{color:var(--suave);max-width:60ch}
 .heroi{display:grid;grid-template-columns:1.08fr 1fr;gap:56px;align-items:center;padding-top:64px}
 h1{font-size:clamp(37px,5.3vw,60px)}.heroi p{color:#b6c1de;font-size:19px;margin:20px 0 28px;max-width:44ch}
 .baixar{display:inline-block;background:#3f6af0;color:#fff;text-decoration:none;font-weight:650;font-size:18px;padding:15px 28px;border-radius:11px}.baixar:hover{background:#5580ff}
+.botoes{display:flex;flex-wrap:wrap;gap:12px}.cel{background:transparent;box-shadow:inset 0 0 0 2px #5f7fe0}.cel:hover{background:#1c2a52}.branco .cel,.claro .cel{color:#2f59dc}.claro .cel:hover,.branco .cel:hover{background:#e8edfb}
+@media(pointer:coarse) and (max-width:840px){.botoes .cel{order:-1;background:#3f6af0;color:#fff;box-shadow:none}.botoes .baixar:not(.cel){background:transparent;box-shadow:inset 0 0 0 2px #5f7fe0}.claro .baixar:not(.cel){color:#2f59dc}}
+.fones{display:grid;grid-template-columns:1fr 1fr auto;gap:48px;margin-top:34px;align-items:start}.fones ol{padding-left:22px}.fones li{margin:9px 0}.fones figure{text-align:center;font-size:14px;color:var(--suave);max-width:190px}.fones svg{width:170px;height:170px;display:block;margin:0 auto 8px}
+@media(pointer:coarse) and (max-width:840px){.fones figure{display:none}}
 .topo small{display:block;color:#a3b0d0;font-size:14px;margin-top:13px}
 .conversa{background:#131d37;border:1px solid #2a3860;border-radius:18px;padding:20px;font-size:16px}
 .barra{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #2a3860}
@@ -42,7 +46,7 @@ table{width:100%;border-collapse:collapse;margin-top:26px}th,td{text-align:left;
 code{display:block;font-size:13px;word-break:break-all;background:#eef1f8;border-radius:9px;padding:12px 14px;margin-top:10px;color:var(--tinta)}
 details{border-bottom:1px solid var(--linha);padding:17px 0}summary{cursor:pointer;font-weight:650;font-size:18px}details p{color:var(--suave);margin-top:9px;max-width:68ch}
 footer{color:var(--suave);font-size:14px;padding:0 0 56px}
-@media(max-width:840px){.heroi,.dupla,.dupla.inv,.instala,.passos,.planos{grid-template-columns:1fr;gap:32px}.heroi{padding-top:44px}.dupla.inv>img{order:2}section{padding:56px 0}.topo{padding-bottom:56px}th,td{display:block;width:auto;padding:12px 0 0;border:0}td{padding:3px 0 14px;border-bottom:1px solid var(--linha)}}
+@media(max-width:840px){.heroi,.dupla,.dupla.inv,.instala,.passos,.planos,.fones{grid-template-columns:1fr;gap:32px}.heroi{padding-top:44px}.dupla.inv>img{order:2}section{padding:56px 0}.topo{padding-bottom:56px}th,td{display:block;width:auto;padding:12px 0 0;border:0}td{padding:3px 0 14px;border-bottom:1px solid var(--linha)}}
 @media(max-width:480px){.baixar{display:block;text-align:center}}
 </style>
 </head>
@@ -53,8 +57,8 @@ footer{color:var(--suave);font-size:14px;padding:0 0 56px}
 <div>
 <h1>Seu WhatsApp respondido, sempre com fonte.</h1>
 <p>A IA responde os clientes da sua empresa só com o que você ensinou. O que ela não sabe, passa para você.</p>
-<a class="baixar" href="Instalar-Fontivo.exe" download>Baixar para Windows</a>
-<small>Versão 0.9.0, para Windows 10 e 11 de 64 bits. 38 MB. O beta é gratuito.</small>
+<div class="botoes"><a class="baixar" href="Instalar-Fontivo.exe" download>Baixar para Windows</a><a class="baixar cel" href="app/">Instalar no celular</a></div>
+<small>Versão 0.9.1. Computador: Windows 10 e 11 de 64 bits, 38 MB. Celular: iPhone, Android e tablets, junto com o Fontivo do computador. O beta é gratuito.</small>
 </div>
 <div>
 <div class="conversa" role="img" aria-label="Exemplo de conversa: o cliente pergunta se abre no sábado e a IA responde que sim, das 9h às 13h, usando a informação Horário de funcionamento. Quando o cliente pede reembolso, a conversa passa para uma pessoa.">
@@ -114,19 +118,32 @@ footer{color:var(--suave);font-size:14px;padding:0 0 56px}
 </div></section>
 
 <section id="instalar" class="branco"><div class="w instala">
-<div><h2>Como instalar</h2><ol>
+<div><h2>Como instalar no computador</h2><ol>
 <li>Baixe e abra o <b>Instalar-Fontivo.exe</b>.</li>
 <li>O navegador ou o Windows pode dizer que o arquivo é desconhecido ou suspeito, porque o beta é novo e ainda não tem assinatura digital. Confira o código nesta seção. Se for igual, clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>. Se for diferente, apague o arquivo.</li>
 <li>Clique em <b>Instalar</b> e depois em <b>Concluir</b>. Não precisa de senha de administrador.</li>
 </ol></div>
-<div><h3>Confira o arquivo</h3><p class="sub">No PowerShell, este comando mostra o código do arquivo baixado:</p><code>Get-FileHash "$HOME\Downloads\Instalar-Fontivo.exe"</code><p class="sub" style="margin-top:16px">Ele deve ser igual a este código SHA-256:</p><code>3cf6618bbdc264ad15e9df0d1386c519218a3af5e8190d0abd3fb70aecc38838</code></div>
+<div><h3>Confira o arquivo</h3><p class="sub">No PowerShell, este comando mostra o código do arquivo baixado:</p><code>Get-FileHash "$HOME\Downloads\Instalar-Fontivo.exe"</code><p class="sub" style="margin-top:16px">Ele deve ser igual a este código SHA-256:</p><code>e9675ec55ea3004d767f7701b8028d25fa9f0a99cd46a4ffe909017d234da5f9</code></div>
 </div></section>
 
-<section><div class="w">
+<section id="celular"><div class="w claro">
+<h2>Como instalar no celular ou tablet</h2>
+<p class="sub">Primeiro instale o Fontivo no computador: o celular trabalha junto com ele e não funciona sozinho. O computador precisa ficar ligado.</p>
+<div class="fones">
+<div><h3>Android</h3><ol><li>Toque em <b>Instalar no celular</b>, pelo Chrome.</li><li>Toque em <b>Instalar o Fontivo</b> e confirme.</li><li>Abra o Fontivo pelo ícone.</li></ol></div>
+<div><h3>iPhone e iPad</h3><ol><li>Toque em <b>Instalar no celular</b>, pelo Safari.</li><li>Toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.</li><li>Abra o Fontivo pelo ícone.</li></ol></div>
+<figure><svg role="img" aria-label="QR code que abre o instalador do celular" viewBox="0 0 41 41" class="segno"><path fill="#fff" d="M0 0h41v41h-41z"/><path class="qrline" stroke="#000" d="M2 2.5h7m3 0h1m2 0h1m1 0h3m1 0h8m3 0h7m-37 1h1m5 0h1m1 0h2m1 0h2m3 0h3m1 0h2m4 0h1m3 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m2 0h1m2 0h1m1 0h1m2 0h3m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m2 0h3m2 0h1m1 0h6m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m3 0h5m2 0h1m2 0h1m3 0h3m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h1m1 0h1m1 0h1m1 0h1m2 0h4m2 0h1m2 0h1m-27 1h1m5 0h1m1 0h1m1 0h1m1 0h1m3 0h1m4 0h1m2 0h4m1 0h2m2 0h3m-28 1h1m1 0h2m2 0h1m1 0h3m3 0h3m1 0h2m3 0h3m1 0h1m-36 1h1m2 0h5m1 0h1m1 0h7m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m-37 1h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h3m3 0h3m1 0h1m1 0h1m2 0h5m1 0h1m2 0h1m-36 1h2m1 0h1m1 0h3m1 0h1m3 0h3m3 0h1m2 0h2m5 0h2m1 0h1m2 0h1m-35 1h1m1 0h2m2 0h2m1 0h2m2 0h1m2 0h4m1 0h1m3 0h2m2 0h1m1 0h1m-33 1h1m2 0h4m1 0h1m1 0h5m2 0h1m3 0h1m4 0h1m1 0h1m1 0h3m2 0h1m-36 1h1m3 0h1m2 0h3m2 0h1m1 0h2m2 0h4m4 0h1m1 0h1m1 0h1m1 0h3m-36 1h4m1 0h3m1 0h1m1 0h1m1 0h3m2 0h1m1 0h3m2 0h2m3 0h3m1 0h2m-35 1h2m4 0h2m1 0h1m1 0h1m3 0h1m4 0h1m1 0h1m3 0h2m2 0h1m1 0h1m1 0h1m-36 1h3m1 0h1m1 0h4m3 0h1m2 0h1m2 0h1m1 0h5m1 0h1m1 0h2m1 0h2m2 0h1m-37 1h1m1 0h1m1 0h1m3 0h1m4 0h4m5 0h1m1 0h1m1 0h5m1 0h2m2 0h1m-37 1h2m4 0h6m1 0h1m3 0h1m2 0h1m1 0h1m1 0h4m1 0h2m1 0h3m-35 1h2m3 0h1m1 0h1m2 0h2m2 0h2m1 0h3m3 0h1m2 0h2m1 0h1m2 0h1m1 0h1m-35 1h1m3 0h6m2 0h1m1 0h4m2 0h2m2 0h1m1 0h4m1 0h3m1 0h2m-37 1h2m2 0h1m2 0h2m1 0h1m1 0h2m2 0h3m1 0h1m1 0h1m4 0h7m1 0h2m-37 1h1m4 0h6m4 0h1m1 0h1m2 0h4m6 0h2m3 0h1m-36 1h2m1 0h2m3 0h3m1 0h2m3 0h2m1 0h1m1 0h2m1 0h4m2 0h1m1 0h2m-35 1h1m1 0h1m1 0h3m5 0h5m1 0h2m1 0h2m4 0h2m1 0h1m3 0h3m-37 1h1m1 0h3m5 0h1m1 0h2m2 0h1m2 0h1m2 0h1m1 0h1m2 0h1m3 0h5m-36 1h1m1 0h3m1 0h2m1 0h1m1 0h2m1 0h4m1 0h1m2 0h1m1 0h3m1 0h7m1 0h1m-29 1h3m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m-33 1h7m8 0h5m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m6 0h2m4 0h1m1 0h1m2 0h1m1 0h3m3 0h1m-33 1h1m1 0h3m1 0h1m3 0h2m1 0h2m3 0h1m1 0h3m1 0h2m1 0h6m1 0h2m-36 1h1m1 0h3m1 0h1m2 0h2m1 0h2m6 0h1m1 0h2m2 0h1m1 0h3m2 0h1m2 0h1m-37 1h1m1 0h3m1 0h1m3 0h1m3 0h1m5 0h2m3 0h1m2 0h1m4 0h4m-37 1h1m5 0h1m2 0h2m1 0h1m1 0h3m1 0h1m3 0h2m4 0h3m1 0h2m2 0h1m-37 1h7m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m4 0h1m3 0h4m4 0h1"/></svg>Está no computador? Aponte a câmera do celular.</figure>
+</div>
+<h3 style="margin-top:34px">Ligue ao seu computador</h3>
+<p class="sub">No Fontivo do computador, abra <b>Ajustes, Celular</b> e clique em <b>Conectar um celular</b>. No celular, toque em <b>Ler o QR code</b> e entre com o seu e-mail e a sua senha. Na primeira vez, o computador pede uma conta gratuita do Cloudflare.</p>
+<p style="margin-top:24px"><a class="baixar cel" href="app/">Instalar no celular</a></p>
+</div></section>
+
+<section class="branco"><div class="w">
 <h2>Perguntas frequentes</h2>
 <details><summary>Ela pode inventar uma resposta?</summary><p>Tirando cumprimentos e avisos, o Fontivo só envia respostas ligadas a uma informação que você cadastrou e, quando não encontra uma, passa a conversa para você. Mesmo assim, uma IA pode errar. Por isso a fonte aparece junto e você pode desligar as respostas automáticas a qualquer momento.</p></details>
 <details><summary>Meu número pode ser bloqueado?</summary><p>O Fontivo usa a plataforma oficial do WhatsApp e não controla o WhatsApp Web, prática que as regras do WhatsApp não permitem. As políticas da Meta continuam valendo para o seu número.</p></details>
-<details><summary>O aplicativo do celular está na App Store ou na Play Store?</summary><p>Não. Ele se instala pelo navegador: no iPhone (iOS 16.4 ou mais novo), pelo Safari; no Android, pelo Chrome. É preciso ter o Fontivo no computador e uma conta gratuita do Cloudflare. O passo a passo fica em Ajustes, Celular.</p></details>
+<details><summary>O aplicativo do celular está na App Store ou na Play Store?</summary><p>Não. Ele se instala por <a href="#celular">esta página</a>: no iPhone (iOS 16.4 ou mais novo), pelo Safari; no Android, pelo Chrome. É preciso ter o Fontivo no computador e uma conta gratuita do Cloudflare.</p></details>
 <details><summary>Onde ficam as conversas?</summary><p>No seu computador, em um banco criptografado que só abre com a sua senha ou com o código de recuperação. Para funcionar, as mensagens passam pelo WhatsApp, pela sua conta no Cloudflare e, com a IA real, pelo serviço de IA que você escolher. As chaves ficam no cofre do Windows.</p></details>
 <details><summary>E se eu esquecer a senha?</summary><p>Ao criar a conta, você recebe um código de recuperação. Ele é o único jeito de entrar sem a senha, então guarde-o fora do computador. Sem a senha e sem o código, nem nós conseguimos abrir seus dados.</p></details>
 <details><summary>Meu antivírus citou o nome de um vírus. E agora?</summary><p>Não abra o arquivo nem desligue o antivírus. Confira o código SHA-256 desta página: se for diferente, apague o arquivo. Se for igual, envie-o ao fabricante do antivírus para análise. Pode ser um engano, mas quem confirma é ele.</p></details>
@@ -134,7 +151,7 @@ footer{color:var(--suave);font-size:14px;padding:0 0 56px}
 <details><summary>E quando as respostas do mês acabam?</summary><p>O Fontivo avisa em 80% e a IA para em 100%. Ela volta quando você muda de plano ou, no plano pago, na próxima contagem mensal. Até lá, você pode responder escrevendo.</p></details>
 <details><summary>Já uso uma versão anterior. Perco meus dados?</summary><p>Não. Abra o novo instalador e clique em Atualizar: conversas, informações e configurações são mantidas. Na 0.7.0, ele pede para criar uma conta e então criptografa o que você já tinha.</p></details>
 <details><summary>Como desinstalo?</summary><p>Em Configurações do Windows, Aplicativos, Fontivo. Você escolhe se quer manter ou apagar as conversas e configurações.</p></details>
-<p style="margin-top:38px"><a class="baixar" href="Instalar-Fontivo.exe" download>Baixar para Windows</a></p>
+<div class="botoes claro" style="margin-top:38px"><a class="baixar" href="Instalar-Fontivo.exe" download>Baixar para Windows</a><a class="baixar cel" href="app/">Instalar no celular</a></div>
 </div></section>
 <footer><div class="w" style="padding-top:36px">Fontivo não tem vínculo com a Meta nem com o WhatsApp. WhatsApp é marca de seu respectivo dono.</div></footer>
 </body>
