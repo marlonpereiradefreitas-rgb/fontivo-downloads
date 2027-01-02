@@ -16,10 +16,17 @@
 <dl><dt>Plano</dt><dd id="plano"></dd><dt>Valor</dt><dd id="valor"></dd><dt>Instalação</dt><dd id="inst"></dd></dl>
 <p class="aviso" id="sem-inst">Falta o código da sua instalação. Abra o Fontivo, entre em <b>Planos</b>, escolha o plano e clique em <b>Fazer o pedido</b>. Ainda não instalou? <a href="./#instalar">Comece pelo teste grátis</a>.</p>
 <p class="aviso" id="fechado">As vendas ainda não estão abertas. Enquanto isso, você pode usar os 14 dias grátis.</p>
+<form id="auto" hidden><h3>Pague por Pix e receba na hora</h3><p>O plano é liberado assim que o pagamento for confirmado.</p>
+<label>Seu e-mail, para o comprovante<input id="mail" type="email" autocomplete="email" maxlength="120" required></label>
+<p class="erro" id="falha" role="alert" hidden></p><p style="margin:14px 0 22px"><button class="baixar" id="gerar">Gerar Pix</button></p></form>
+<div id="cobranca" hidden><h3>Pague no aplicativo do seu banco</h3><p>Leia o QR code ou use o <b>Pix Copia e Cola</b>.</p><div id="qr" hidden></div><code id="pix-auto"></code>
+<p style="margin:14px 0"><button type="button" class="baixar" id="copiar-auto">Copiar código Pix</button></p><p class="aviso" id="espera" role="status">Aguardando o pagamento. Deixe esta página e o Fontivo abertos.</p><p style="margin-bottom:22px"><button type="button" class="baixar cel" id="outro">Gerar outro Pix</button></p></div>
+<div id="liberado" hidden><h3>Pagamento confirmado</h3><p class="certo" role="status">Com o Fontivo aberto, o plano é ativado sozinho em alguns segundos. Se isso não acontecer, cole este código em <b>Planos</b>:</p><code id="codigo"></code>
+<p style="margin:14px 0 22px"><button type="button" class="baixar" id="copiar-codigo">Copiar código de ativação</button></p></div>
 <div id="pagar" hidden><h3>Pague por Pix</h3><p>No aplicativo do seu banco, escolha <b>Pix Copia e Cola</b>. Confira antes de pagar: <b id="titular"></b>, <b id="pix-valor"></b>.</p><code id="pix"></code>
 <p style="margin:14px 0 22px"><button type="button" class="baixar" id="copiar-pix">Copiar código Pix</button></p><h3>Depois, envie o pedido com o comprovante</h3><br></div>
-<div class="botoes claro"><a class="baixar" id="zap" target="_blank" rel="noopener" hidden>Pedir pelo WhatsApp</a><a class="baixar cel" id="email" hidden>Pedir por e-mail</a><button type="button" class="baixar cel" id="copiar">Copiar pedido</button></div></div>
-<div class="caixa"><h2>O que acontece depois</h2><ol><li>Quem vende confere o pedido e o pagamento.</li><li>Com o pagamento confirmado na conta, você recebe o código de ativação.</li><li>No Fontivo, em <b>Planos</b>, cole o código e clique em <b>Ativar o plano</b>.</li></ol>
+<p id="ajuda" hidden>Precisa de ajuda com o pedido?</p><div class="botoes claro"><a class="baixar" id="zap" target="_blank" rel="noopener" hidden>Pedir pelo WhatsApp</a><a class="baixar cel" id="email" hidden>Pedir por e-mail</a><button type="button" class="baixar cel" id="copiar">Copiar pedido</button></div></div>
+<div class="caixa"><h2>O que acontece depois</h2><ol id="depois"><li>Quem vende confere o pedido e o pagamento.</li><li>Com o pagamento confirmado na conta, você recebe o código de ativação.</li><li>No Fontivo, em <b>Planos</b>, cole o código e clique em <b>Ativar o plano</b>.</li></ol>
 <p>Você pode desistir em até 7 dias da compra e receber o valor de volta. Veja os <a href="termos.html">termos de uso</a>.</p><p>O Fontivo nunca pede senha do banco nem dados de cartão dentro do aplicativo.</p></div>
 </div></main></section>
 <footer><div class="w" style="padding-top:36px"><p><a href="termos.html">Termos de uso</a><a href="privacidade.html">Privacidade</a><a href="comprar.html">Comprar</a></p><p data-vendedor hidden></p><p style="margin-top:12px">Fontivo não tem vínculo com a Meta nem com o WhatsApp. WhatsApp é marca de seu respectivo dono.</p></div></footer>

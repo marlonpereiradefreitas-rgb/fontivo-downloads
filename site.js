@@ -34,7 +34,43 @@ all(".periodo [data-ciclo]").forEach((botao) => botao.addEventListener("click", 
 }));
 
 if ($("#valor")) {
-  const pedido = {};
+  const pedido = {}, vivo = {servidor: "", id: ""};
+  const guarda = () => `pix-${pedido.inst}-${pedido.plano}-${pedido.ciclo}-${pedido.valor}`;
+  const lembrar = (v) => { try { v ? sessionStorage.setItem(guarda(), JSON.stringify(v)) : sessionStorage.removeItem(guarda()); } catch { /* sem armazenamento */ } };
+  const lembrado = () => { try { return JSON.parse(sessionStorage.getItem(guarda())); } catch { return null; } };
+  const falar = async (caminho, dados) => {
+    const r = await fetch(vivo.servidor + caminho, dados ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(dados)} : {});
+    const j = await r.json();
+    if (!r.ok) throw Object.assign(new Error(j.erro || "Tente de novo."), {nosso: true, sumiu: r.status === 404});
+    return j;
+  };
+  const cobrar = (c) => {
+    vivo.id = c?.id || "";
+    $("#cobranca").hidden = !c || Boolean(c.codigo);
+    $("#liberado").hidden = !c?.codigo;
+    $("#auto").hidden = Boolean(c) || !(vivo.servidor && aberto && pedido.inst);
+    if (!c) return;
+    $("#pix-auto").textContent = c.pix;
+    $("#codigo").textContent = c.codigo || "";
+    $("#qr").hidden = !/^[A-Za-z0-9+/=]+$/.test(c.imagem || "");
+    if (!$("#qr").hidden) $("#qr").replaceChildren(Object.assign(new Image(220, 220), {alt: "QR code do Pix", src: "data:image/png;base64," + c.imagem}));
+    if (!c.codigo) esperar(c);
+  };
+  const esperar = async (c) => {
+    await new Promise((r) => setTimeout(r, 4000));
+    if (vivo.id !== c.id) return;
+    try {
+      const {codigo} = await falar("/pedido?id=" + c.id);
+      if (vivo.id !== c.id) return;
+      if (codigo) { const pago = {...c, codigo}; lembrar(pago); cobrar(pago); return; }
+      $("#espera").textContent = "Aguardando o pagamento. Deixe esta página e o Fontivo abertos.";
+    } catch (erro) {
+      if (vivo.id !== c.id) return;
+      if (erro.sumiu) { lembrar(null); cobrar(null); return; }
+      $("#espera").textContent = "Sem resposta agora. Continuamos tentando: não pague de novo.";
+    }
+    esperar(c);
+  };
   const ler = () => {
     const q = new URLSearchParams(location.hash.slice(1));
     pedido.plano = Object.hasOwn(PLANOS, q.get("plano")) ? q.get("plano") : "profissional";
@@ -52,11 +88,13 @@ if ($("#valor")) {
     $("[data-escolha]").hidden = Boolean(pedido.inst);              // o pedido veio do aplicativo, que já calculou o valor
     $("#sem-inst").hidden = Boolean(pedido.inst);
     $("#fechado").hidden = aberto;
-    const pode = aberto && Boolean(pedido.inst);
+    const pode = aberto && Boolean(pedido.inst), sozinho = pode && Boolean(vivo.servidor);
+    cobrar(sozinho ? lembrado() : null);
+    $("#ajuda").hidden = !sozinho;
     $("#zap").hidden = !(pode && C.whatsapp);
     $("#email").hidden = !(pode && C.email);
     $("#copiar").hidden = !pedido.inst;
-    const comPix = pode && Boolean(C.pix && C.pixNome && C.cidade);
+    const comPix = pode && !sozinho && Boolean(C.pix && C.pixNome && C.cidade);
     $("#pagar").hidden = !comPix;
     if (comPix) {
       $("#pix").textContent = pix(pedido.valor, "FTV" + pedido.inst.replace("-", ""));
@@ -81,6 +119,27 @@ if ($("#valor")) {
   };
   copia("#copiar", texto, "Pedido copiado");
   copia("#copiar-pix", () => $("#pix").textContent, "Código Pix copiado");
+  copia("#copiar-auto", () => $("#pix-auto").textContent, "Código Pix copiado");
+  copia("#copiar-codigo", () => $("#codigo").textContent, "Código copiado");
+  $("#auto").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const botao = $("#gerar");
+    $("#falha").hidden = true; botao.disabled = true; botao.textContent = "Gerando...";
+    try {
+      const c = await falar("/pedido", {plano: pedido.plano, ciclo: pedido.ciclo, instalacao: pedido.inst, valor: Math.round(pedido.valor * 100), email: $("#mail").value.trim()});
+      lembrar(c); cobrar(c);
+    } catch (erro) {
+      $("#falha").textContent = erro.nosso ? erro.message : "Sem conexão com o servidor de vendas. Tente de novo."; $("#falha").hidden = false;
+    }
+    botao.disabled = false; botao.textContent = "Gerar Pix";
+  });
+  $("#outro").addEventListener("click", () => { lembrar(null); cobrar(null); });
   addEventListener("hashchange", ler);
   ler();
+  fetch("vendas.json", {cache: "no-store"}).then((r) => r.json()).then(({servidor}) => {
+    if (!/^(https:\/\/|http:\/\/127\.0\.0\.1:)/.test(servidor || "")) return;
+    vivo.servidor = servidor.replace(/\/$/, "");
+    $("#depois").replaceChildren(...["O pagamento é confirmado pelo Mercado Pago, normalmente em segundos.", "Com o Fontivo aberto, o plano é ativado sozinho.", "Se precisar, o código de ativação também aparece nesta página."].map((t) => Object.assign(document.createElement("li"), {textContent: t})));
+    ler();
+  }).catch(() => {});
 }
